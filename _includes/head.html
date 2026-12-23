@@ -2,6 +2,7 @@
 <html>
 
 <head>
+    {% if page.unlisted %}<meta name="robots" content="noindex">{% endif %}
     <meta charset="utf-8">
     <title>{{ page.title | default: "VOXEL TYCOON" }}</title>
     <link rel="stylesheet" href="/css/page-{% if page.style != none %}{{ page.style }}{% else %}post{% endif %}.css?z={{ site.time | date: "%s" }}">
