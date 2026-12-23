@@ -1,9 +1,9 @@
 ---
 title: "How the Rails and Roads Rework is coming along"
-thumb: /assets/posts/rrr-year-end-update/02-interchange.png
 layout: post
 style: post
 permalink: /devlog/rrr-year-end-update/
+thumb: /assets/posts/rrr-year-end-update/thumb.png
 date: 2026-12-23
 unlisted: true
 ---
