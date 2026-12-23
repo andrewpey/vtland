@@ -7,7 +7,6 @@ permalink: /ru/devlog/rrr-year-end-update/
 english_url: /devlog/rrr-year-end-update/
 thumb: /assets/posts/rrr-year-end-update/thumb.png
 date: 2026-12-23
-unlisted: true
 ---
 
 Привет!
