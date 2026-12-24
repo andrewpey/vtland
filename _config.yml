@@ -4,6 +4,9 @@ plugins:
   - jekyll-sass-converter
   - jekyll-feed
 
+exclude:
+  - scripts/social-count-update/node_modules
+
 permalink: "/:categories/:title/"
 
 defaults:
