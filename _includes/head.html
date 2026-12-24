@@ -11,26 +11,33 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto+Mono" rel="stylesheet">
     <meta name="theme-color" content="#{{ page.theme | default: '226B54'}}" />
-    <meta property="og:image" content="http://voxeltycoon.xyz/icon.jpg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Twitter cards -->
+    {% assign share_title = page.title | default: "Voxel Tycoon" | escape_once %}
+    {% assign share_image = page.thumb | default: "/background.jpg" | absolute_url | escape_once %}
+    {% assign share_description = page.description %}
+    {% if page.layout == "post" and page.date and share_description == nil %}
+        {% assign paragraphs = content | split: "</p>" %}
+        {% for paragraph in paragraphs limit: 3 %}
+            {% assign summary = paragraph | strip_html | strip %}
+            {% if summary.size > 30 %}
+                {% assign share_description = summary %}
+                {% break %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% assign share_description = share_description | default: site.description | normalize_whitespace | truncate: 250 | escape_once %}
+    <meta property="og:type" content="{% if page.layout == 'post' and page.date %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ share_title }}">
+    <meta property="og:description" content="{{ share_description }}">
+    <meta property="og:url" content="{{ page.url | absolute_url | escape_once }}">
+    <meta property="og:image" content="{{ share_image }}">
+
     <meta name="twitter:site" content="@voxeltycoon">
-    <meta name="twitter:title" content="{{ page.title }}">
-    {% if page.excerpt %}
-    <meta name="twitter:description" content="{{ page.excerpt | strip_html  }}">
-    {% else %}
-    <meta name="twitter:description" content="{{ site.description }}">
-    {% endif %}
-    {% if page.thumb %}
+    <meta name="twitter:title" content="{{ share_title }}">
+    <meta name="twitter:description" content="{{ share_description }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ site.url }}{{ page.thumb }}">
-    {% comment %}
-    <meta name="twitter:card"  content="summary">
-    <meta name="twitter:image" content="{{ site.title_image }}">
-    {% endcomment %}
-    {% endif %}
-    <!-- end of Twitter cards -->
+    <meta name="twitter:image" content="{{ share_image }}">
 
     <link type="application/atom+xml" rel="alternate" href="https://voxeltycoon.xyz/feed.xml" title="Voxel Tycoon Devlog" />
     <script>
